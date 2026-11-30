@@ -8,12 +8,13 @@ Lista de lo que hay que dejar listo antes del curso y de lo que falta por confir
 
 - [ ] Crear el proyecto del curso: `/data-ciber/infec/hpccourse` y `/scratch/infec/hpccourse`, con el grupo `hpccourse`.
 - [ ] Si hay prácticas con alumnos: crear las cuentas `alumno00` … `alumnoNN`, cada una con contraseña del HPC y acceso temporal a Zscaler.
+- [ ] **Permiso de lectura para todos los alumnos en la carpeta del profesor**, `/data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_profesor00`: de ahí copian los scripts de cada práctica (`ANALYSIS/<práctica>/`).
 - [ ] Dar a todos los alumnos y profesores lectura y escritura en `/data-ciber/infec/hpccourse` y `/scratch/infec/hpccourse`.
 - [ ] Confirmar que las cuentas del curso pueden usar la partición `test` (hoy `sacctmgr show assoc` no devuelve nada).
 - [ ] GPU: los nodos `gpu01`–`gpu02` no están disponibles. ¿Lo estarán para el curso? ¿Tendrán acceso los alumnos a la partición `gpu`? ¿Está `nvidia-smi` en esos nodos?
 - [ ] Nodos `cn07`–`cn10` y `fn01` aparecían `down*` el 24/11. ¿Estarán disponibles?
 - [ ] **Instalar Apptainer** (no hay Singularity ni Apptainer, ni como módulo ni en el sistema) en los nodos de cómputo. Hace falta para la práctica 6 (contenedores) y la 8 (Nextflow). Después, volver a lanzar `profesores/crear_entorno_comun.sh` para descargar las imágenes en `common/images`.
-- [ ] RAxML en su versión híbrida MPI, como módulo compilado contra `openmpi5/5.0.3` (práctica 7). El resto del software va en el entorno común de micromamba.
+- [ ] **Instalar RAxML con EasyBuild**, en su versión híbrida MPI + hilos (`raxmlHPC-HYBRID-AVX2`, la que usa `raxml_mpi.sbatch` de la práctica 7), compilada con la toolchain de `openmpi5/5.0.3` (`gompi`/`foss` o equivalente) y sus dependencias (GCC, OpenMPI). Hasta entonces, el ejercicio MPI de la práctica 7 es demo del profesor.
 - [ ] ¿Admite el HPC-CIBER autenticación por clave SSH a través de Zscaler? (práctica 4, ejercicio 4)
 - [ ] ¿Limita SLURM la memoria por trabajo (cgroups)? Afecta al ejemplo de memoria agotada de la práctica 5.
 
