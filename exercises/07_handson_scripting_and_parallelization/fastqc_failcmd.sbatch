@@ -9,11 +9,11 @@
 
 set -euo pipefail
 
-# Software: entorno común del curso (se ejecuta con micromamba run, sin módulos).
+# Carga dependencias
+module load FastQC   # [CONFIRMAR: nombre y versión del módulo instalado con EasyBuild, p. ej. FastQC/0.12.1-Java-11]
 
 mkdir -p 01-fastqc-demo-results
-/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
-  fastqc \
+fastqc \
   ../00-reads/does_not_exist_R1.fastq.gz \
   -o 01-fastqc-demo-results
 

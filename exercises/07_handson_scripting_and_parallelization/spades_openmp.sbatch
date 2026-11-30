@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-# Software: SPAdes del entorno común del curso (se ejecuta con micromamba run, sin módulos).
+module load SPAdes   # [CONFIRMAR: nombre y versión del módulo instalado con EasyBuild]
 
 mkdir -p 04-openmp-spades-results
 
@@ -18,7 +18,6 @@ R2=../00-reads/ERR2261314_R2.fastq.gz
 
 #export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
-/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
-  spades.py -1 "$R1" -2 "$R2" -o 04-openmp-spades-results/spades_sample01 \
+spades.py -1 "$R1" -2 "$R2" -o 04-openmp-spades-results/spades_sample01 \
     --threads "$SLURM_CPUS_PER_TASK" \
     --mem "$((SLURM_MEM_PER_NODE / 1024))"   # SPAdes espera GB; Slurm da MB

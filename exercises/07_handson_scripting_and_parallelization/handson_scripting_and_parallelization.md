@@ -15,7 +15,7 @@ En esta práctica enviarás scripts al planificador Slurm, diagnosticarás un tr
 - **Ojo:** el HPC-CIBER aplicará una política de autolimpiado de los ficheros inactivos de `/scratch`. Hoy no está activa, pero no dejes ahí nada que no estés usando y guarda siempre los resultados en `/data-ciber` (lo haremos en el cierre). `[CONFIRMAR: plazo de la política de autolimpiado; el manual habla de unos 45 días]`
 - Anota el identificador que devuelve `sbatch`. Los identificadores cambian en cada envío.
 - Sustituye `<JOBID>` por el identificador real, sin los signos `<` y `>`. Para un *job array*, `<ARRAY_JOBID>` es el identificador base que devuelve `sbatch` (sin `_1`, `_2`…). En `sacct`, el `MaxRSS` de cada tarea aparece en su fila `.batch` (por ejemplo `6500000_1.batch`), no en la fila principal.
-- El software de esta práctica (FastQC y SPAdes) está en el **entorno común del curso**, `/data-ciber/infec/hpccourse/common/envs/curso_hpc`, que ya usaste en la práctica 6. Esos scripts lo ejecutan con `micromamba run -p`, sin activar nada.
+- El software de esta práctica (FastQC, SPAdes y RAxML) se carga con **módulos** (`module load`), como viste en la práctica 6: cada script carga lo que necesita y después llama al programa por su nombre.
 
 Las prácticas 4 y 5 ya crearon tu directorio de curso, con el formato `<AAAAMMDD>_HPC-COURSE_${USER}`, los FASTQ en `RAW/` y los enlaces de `ANALYSIS/00-reads`. No crees otro directorio ni vuelvas a copiar los FASTQ. Define las rutas de ese proyecto existente. **Las variables `export` se pierden al abrir otra terminal** (por ejemplo, la segunda pestaña para `watch`): si la usas para algo más que `watch`, vuelve a definirlas. En el bloque aparecen **dos fechas distintas**: la de tu carpeta (`COURSE_NAME`) y la de la carpeta del profesor (`TEMPLATE_ANALYSIS_DIR`); pueden no coincidir.
 
@@ -98,7 +98,7 @@ more fastqc_demo.sbatch
 
 El script reserva cuatro CPU con `--cpus-per-task=4` y pasa exactamente ese valor a FastQC mediante `-t "$SLURM_CPUS_PER_TASK"`. Solicitar CPU a Slurm no paraleliza por sí solo el programa: el parámetro `-t` es el que comunica a FastQC cuántos hilos puede utilizar.
 
-FastQC se ejecuta con `micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc fastqc ...`: la ruta completa del entorno común dice a micromamba dónde está el programa.
+El script carga FastQC con `module load FastQC` y después lo ejecuta con `fastqc`, sin rutas: el módulo lo pone en el `PATH`.
 
 Ejecuta el trabajo:
 ```bash
@@ -155,7 +155,7 @@ sacct -j <JOBID> -o JobID,State,Elapsed,ExitCode
 tail -n 20 "logs/fastqc_fail-<JOBID>.err"
 ```
 
-`[CONFIRMAR: que con la versión de FastQC del entorno común (0.12.1) el aviso por un fichero ausente termina con ExitCode 0 (COMPLETED); también que micromamba run propaga el código de salida]`
+`[CONFIRMAR: que con la versión del módulo de FastQC el aviso por un fichero ausente termina con ExitCode 0 (COMPLETED)]`
 
 Preguntas:
 
@@ -339,7 +339,7 @@ Explora el script:
 more spades_openmp.sbatch
 ```
 
-El script solicita 16 CPU para un único proceso y pasa ese valor a `spades.py` mediante `--threads "$SLURM_CPUS_PER_TASK"`. SPAdes viene en el entorno común del curso y se lanza con `micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc spades.py ...`.
+El script solicita 16 CPU para un único proceso y pasa ese valor a `spades.py` mediante `--threads "$SLURM_CPUS_PER_TASK"`. SPAdes se carga con `module load SPAdes`.
 
 Envía el trabajo:
 

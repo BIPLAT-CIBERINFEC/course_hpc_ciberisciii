@@ -9,7 +9,8 @@
 
 set -euo pipefail
 
-# Software: entorno común del curso (se ejecuta con micromamba run, sin módulos).
+# Carga dependencias
+module load FastQC   # [CONFIRMAR: nombre y versión del módulo instalado con EasyBuild, p. ej. FastQC/0.12.1-Java-11]
 
 # Info útil para el log
 echo "[INFO] Node: $(hostname)"
@@ -23,8 +24,7 @@ sleep 60
 mkdir -p 01-fastqc-demo-results
 
 # Ejecuta FastQC con las CPU reservadas por Slurm.
-/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
-  fastqc \
+fastqc \
   -t "$SLURM_CPUS_PER_TASK" \
   ../00-reads/virus1_R1.fastq.gz \
   ../00-reads/virus1_R2.fastq.gz \

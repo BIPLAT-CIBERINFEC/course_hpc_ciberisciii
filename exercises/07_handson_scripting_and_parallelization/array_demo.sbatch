@@ -10,7 +10,8 @@
 
 set -euo pipefail
 
-# Software: entorno común del curso (se ejecuta con micromamba run, sin módulos).
+# Carga dependencias
+module load FastQC   # [CONFIRMAR: nombre y versión del módulo instalado con EasyBuild, p. ej. FastQC/0.12.1-Java-11]
 
 # Pausa didáctica: permite observar las tareas 1 y 2 del array en squeue.
 echo "[INFO] JobID=${SLURM_JOBID}; Task=${SLURM_ARRAY_TASK_ID}; waiting 60 seconds."
@@ -20,8 +21,7 @@ mkdir -p 02-array-demo-results
 OUTDIR="02-array-demo-results/demo_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK_ID}"
 mkdir -p "$OUTDIR"
 
-/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
-  fastqc -o "$OUTDIR" \
+fastqc -o "$OUTDIR" \
   "../00-reads/virus${SLURM_ARRAY_TASK_ID}_R1.fastq.gz" \
   "../00-reads/virus${SLURM_ARRAY_TASK_ID}_R2.fastq.gz"
 

@@ -8,7 +8,8 @@
 
 set -euo pipefail
 
-# Software: entorno común del curso (se ejecuta con micromamba run, sin módulos).
+# Carga dependencias
+module load FastQC   # [CONFIRMAR: nombre y versión del módulo instalado con EasyBuild, p. ej. FastQC/0.12.1-Java-11]
 
 # Lista ordenada de identificadores de muestra, una muestra por línea.
 IDS_FILE="../samples_id.txt"
@@ -39,8 +40,7 @@ OUTDIR="${RESULTS_ROOT}/fastqc_from_ids_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK
 mkdir -p "$OUTDIR"
 
 # Analiza el par de lecturas y deposita los informes en la carpeta de esta tarea.
-/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
-  fastqc -o "$OUTDIR" "$R1" "$R2"
+fastqc -o "$OUTDIR" "$R1" "$R2"
 
 # Deja en el log la muestra y los archivos procesados por esta tarea.
 echo "[INFO] Sample=${SAMPLE} R1=${R1} R2=${R2}"
