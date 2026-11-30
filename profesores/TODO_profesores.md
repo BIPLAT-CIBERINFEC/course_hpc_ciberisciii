@@ -14,6 +14,7 @@ Lista de lo que hay que dejar listo antes del curso y de lo que falta por confir
 - [ ] GPU: los nodos `gpu01`–`gpu02` no están disponibles. ¿Lo estarán para el curso? ¿Tendrán acceso los alumnos a la partición `gpu`? ¿Está `nvidia-smi` en esos nodos?
 - [ ] Nodos `cn07`–`cn10` y `fn01` aparecían `down*` el 24/11. ¿Estarán disponibles?
 - [ ] **Instalar Apptainer** (no hay Singularity ni Apptainer, ni como módulo ni en el sistema) en los nodos de cómputo. Hace falta para la práctica 6 (contenedores) y la 8 (Nextflow). Después, volver a lanzar `profesores/crear_entorno_comun.sh` para descargar las imágenes en `common/images`.
+- [ ] **Instalar con EasyBuild los módulos de las prácticas 5 a 9**, que se usan con `module load` y el comando a secas: **FastQC** (prácticas 5, 7 y 9; versión de referencia 0.12.1-Java-11), **MultiQC** (7), **SPAdes** (7), **Nextflow** con su Java (8) y lo que pida la 9. Pasarle al administrador los nombres y versiones que se usarán en los scripts.
 - [ ] **Instalar RAxML con EasyBuild**, en su versión híbrida MPI + hilos (`raxmlHPC-HYBRID-AVX2`, la que usa `raxml_mpi.sbatch` de la práctica 7), compilada con la toolchain de `openmpi5/5.0.3` (`gompi`/`foss` o equivalente) y sus dependencias (GCC, OpenMPI). Hasta entonces, el ejercicio MPI de la práctica 7 es demo del profesor.
 - [ ] ¿Admite el HPC-CIBER autenticación por clave SSH a través de Zscaler? (práctica 4, ejercicio 4)
 - [ ] ¿Limita SLURM la memoria por trabajo (cgroups)? Afecta al ejemplo de memoria agotada de la práctica 5.
@@ -39,16 +40,8 @@ Lista de lo que hay que dejar listo antes del curso y de lo que falta por confir
   srun --partition=test --cpus-per-task=4 --mem=8G --time=01:00:00 \
     bash profesores/crear_entorno_comun.sh
   ```
-  Crea la carpeta común del curso, `<base>/common`, que los alumnos solo leen: micromamba en `common/bin/micromamba`, el entorno en `common/envs/curso_hpc` y las imágenes de Apptainer en `common/images` (por ahora `fastp.sif`). Todo queda protegido contra escritura. Paquetes ([curso_hpc.yml](curso_hpc.yml)) y prácticas que los usan:
+  Crea la carpeta común del curso, `<base>/common`, que los alumnos solo leen: micromamba en `common/bin/micromamba`, el entorno en `common/envs/curso_hpc` y las imágenes de Apptainer en `common/images` (por ahora `fastp.sif`). Todo queda protegido contra escritura. El entorno común es para la **práctica 6** (aprender a usar entornos de micromamba); en las prácticas de análisis (5, 7, 8 y 9) el software se carga con módulos de EasyBuild. Paquetes ([curso_hpc.yml](curso_hpc.yml)):
 
-  | Paquete | Prácticas |
-  |---|---|
-  | fastqc | 5 (srun), 7 (scripting), 9 (casos) |
-  | multiqc | 7 |
-  | seqkit | 6 (ejemplo de entorno) |
-  | fastp | 9 (en la 6 se usa como imagen de Apptainer: `common/images/fastp.sif`) |
-  | spades | 7 (OpenMP) |
-  | nextflow | 8 |
 
   En la práctica 6 cada alumno crea además su propio entorno pequeño (en su home), para aprender a hacerlo.
 - [ ] Comprobar como `alumno00` que se lee `common/` (`bin/micromamba`, `envs/curso_hpc`, `images/`) con `micromamba run -p`, `micromamba activate <ruta>` y `apptainer exec`.
