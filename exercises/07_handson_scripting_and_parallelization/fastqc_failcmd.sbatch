@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=fastqc_fail
-#SBATCH --partition=short_idx
+#SBATCH --partition=test
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=4G
 #SBATCH --time=00:05:00
@@ -9,11 +9,11 @@
 
 set -euo pipefail
 
-# Carga dependencias
-module load FastQC/0.11.9-Java-11
+# Software: entorno común del curso (se ejecuta con micromamba run, sin módulos).
 
 mkdir -p 01-fastqc-demo-results
-fastqc \
+/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
+  fastqc \
   ../00-reads/does_not_exist_R1.fastq.gz \
   -o 01-fastqc-demo-results
 

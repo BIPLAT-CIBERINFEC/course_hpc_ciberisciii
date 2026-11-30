@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=fastqc_from_ids
-#SBATCH --partition=short_idx
+#SBATCH --partition=test
 #SBATCH --cpus-per-task=1
 #SBATCH --mem=6G
 #SBATCH --output=logs/%x-%A_%a.out
@@ -8,7 +8,7 @@
 
 set -euo pipefail
 
-module load FastQC/0.11.9-Java-11
+# Software: entorno común del curso (se ejecuta con micromamba run, sin módulos).
 
 # Lista ordenada de identificadores de muestra, una muestra por línea.
 IDS_FILE="../samples_id.txt"
@@ -39,7 +39,8 @@ OUTDIR="${RESULTS_ROOT}/fastqc_from_ids_${SLURM_ARRAY_JOB_ID}_${SLURM_ARRAY_TASK
 mkdir -p "$OUTDIR"
 
 # Analiza el par de lecturas y deposita los informes en la carpeta de esta tarea.
-fastqc -o "$OUTDIR" "$R1" "$R2"
+/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
+  fastqc -o "$OUTDIR" "$R1" "$R2"
 
 # Deja en el log la muestra y los archivos procesados por esta tarea.
 echo "[INFO] Sample=${SAMPLE} R1=${R1} R2=${R2}"

@@ -1,6 +1,6 @@
 #!/bin/bash
 #SBATCH --job-name=spades_openmp
-#SBATCH --partition=short_idx
+#SBATCH --partition=test
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=32G
 #SBATCH --time=02:00:00
@@ -9,7 +9,7 @@
 
 set -euo pipefail
 
-module load SPAdes/3.15.2-GCC-10.2.0
+# Software: SPAdes del entorno común del curso (se ejecuta con micromamba run, sin módulos).
 
 mkdir -p 04-openmp-spades-results
 
@@ -18,6 +18,7 @@ R2=../00-reads/ERR2261314_R2.fastq.gz
 
 #export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK
 
-spades.py -1 "$R1" -2 "$R2" -o 04-openmp-spades-results/spades_sample01 \
+/data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc \
+  spades.py -1 "$R1" -2 "$R2" -o 04-openmp-spades-results/spades_sample01 \
     --threads "$SLURM_CPUS_PER_TASK" \
-    --mem "$SLURM_MEM_PER_NODE"
+    --mem "$((SLURM_MEM_PER_NODE / 1024))"   # SPAdes espera GB; Slurm da MB

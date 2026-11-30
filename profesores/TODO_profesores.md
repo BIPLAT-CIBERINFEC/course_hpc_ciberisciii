@@ -70,6 +70,8 @@ Lista de lo que hay que dejar listo antes del curso y de lo que falta por confir
   ├── RESULTS
   └── TMP
   ```
+- [ ] En la carpeta del profesor (`<AAAAMMDD>_HPC-COURSE_profesor00/ANALYSIS`), una subcarpeta por práctica con sus scripts, legible por los alumnos: `07-scripting-and-parallelization` (los 7 `.sbatch`, `samples_id.txt` y `data/raxml_demo.phy`) y `08-scientific-workflows-nextflow`. Cada práctica copia solo la suya.
+- [ ] Práctica 7: comprobar que SPAdes del entorno común arranca con `--threads 16` y `--mem` en GB, y ensayar `raxml_mpi.sbatch` (2 nodos × 4 procesos × 2 hilos, reparto 4+4 en `NodeList`) cuando esté RAxML. Si `test` no tiene 2 nodos libres a la vez, queda como demo.
 - [ ] Imágenes de `nf-core/demo` (práctica 8) en `<base>/common/images`, cuando haya Apptainer.
 
 ## 3. Pendientes de confirmar en las prácticas
@@ -80,6 +82,7 @@ Cada uno aparece en la práctica como `[CONFIRMAR: …]`. Se resuelven al final,
 |---|---|
 | 1 · Linux (`handson_linux2_FileProcessing.md`) | Salida a internet desde el nodo de acceso (`wget`) |
 | 4 · Acceso (`handson_access.md`) | Formato real de `id` · permisos reales de las carpetas del proyecto · claves SSH a través de Zscaler · que el límite del PRA es 50 MB por fichero |
+| 7 · Scripting (`handson_scripting_and_parallelization.md`) | FastQC 0.12.1 con un fichero que no existe termina `COMPLETED` (ExitCode 0) y `micromamba run` propaga los códigos de salida · mensaje exacto de `sbatch` con `--mem=2T` en `test` (el fat tiene 2.058.200 MB; 2T = 2.097.152 MB) y que lo rechaza al enviar · nombre del módulo de RAxML híbrido y si hace falta `gnu13` · que `mpirun` de `openmpi5/5.0.3` reparte procesos entre nodos dentro de un `sbatch` |
 | 6 · Software (`handson_software_management.md`) | Plazo del autolimpiado de `/scratch` · mensaje de `pip install` sin entorno (hay `/usr/bin/pip` en los nodos) y salida real de `pip list` · versión de micromamba en `common/bin` · que los alumnos pueden activar `common/envs/curso_hpc` y versiones de seqkit y FastQC · `R` fuera del PATH y salida de `module load R/4.2.1` · salidas de `module avail/spider openmpi` · mayúsculas en `module spider` · cómo se carga Apptainer · que las imágenes de `common/images` funcionan en los nodos |
 | 5 · srun (`handson_srun.md`) | Mensaje de memoria agotada (cgroups) · salida real de `lscpu` en un nodo de cómputo · `nvidia-smi` y acceso a `gpu` · `sacct` activo y visible para el alumno · FastQC instalado en el entorno común |
 
