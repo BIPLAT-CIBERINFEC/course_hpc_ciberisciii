@@ -12,7 +12,7 @@ En esta práctica enviarás scripts al planificador Slurm, diagnosticarás un tr
 
 - No ejecutes análisis en el nodo de acceso. Usa `sbatch` para trabajos por lotes y `srun` para comandos interactivos o transferencias que deban ejecutarse en un nodo de cálculo.
 - Guarda y edita los scripts en `/data-ciber` (carpeta `ANALYSIS` de tu proyecto); ejecuta y genera los ficheros temporales en `/scratch`.
-- **Ojo:** el HPC-CIBER aplicará una política de autolimpiado de los ficheros inactivos de `/scratch`. Hoy no está activa, pero no dejes ahí nada que no estés usando y guarda siempre los resultados en `/data-ciber` (lo haremos en el cierre). `[CONFIRMAR: plazo de la política de autolimpiado; el manual habla de unos 45 días]`
+- **Ojo:** el HPC-CIBER aplicará una política de autolimpiado de los ficheros inactivos de `/scratch`. Hoy no está activa, pero no dejes ahí nada que no estés usando y guarda siempre los resultados en `/data-ciber` (lo haremos en el cierre). (aún no hay plazo definido)
 - Anota el identificador que devuelve `sbatch`. Los identificadores cambian en cada envío.
 - Sustituye `<JOBID>` por el identificador real, sin los signos `<` y `>`. Para un *job array*, `<ARRAY_JOBID>` es el identificador base que devuelve `sbatch` (sin `_1`, `_2`…). En `sacct`, el `MaxRSS` de cada tarea aparece en su fila `.batch` (por ejemplo `6500000_1.batch`), no en la fila principal.
 - El software de esta práctica (FastQC, SPAdes y RAxML) se carga con **módulos** (`module load`), como viste en la práctica 6: cada script carga lo que necesita y después llama al programa por su nombre.

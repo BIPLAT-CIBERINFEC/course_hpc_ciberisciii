@@ -27,7 +27,7 @@ Bienvenido a la sesión práctica sobre la gestión de software en nuestro HPC. 
 
   - `/hpcciber/home/<usuario>` → configuración y scripts personales pequeños.
   - `/data-ciber/<área>/<proyecto>` → proyecto persistente. El del curso es `/data-ciber/infec/hpccourse`.
-  - `/scratch/<área>/<proyecto>` → ejecución temporal de trabajos. El del curso es `/scratch/infec/hpccourse`. **Ojo:** el HPC-CIBER aplicará una política de autolimpiado de los ficheros inactivos de `/scratch`. Hoy no está activa, pero no dejes ahí nada que no estés usando y guarda siempre los resultados en `/data-ciber`. `[CONFIRMAR: plazo de la política de autolimpiado; el manual habla de unos 45 días]`
+  - `/scratch/<área>/<proyecto>` → ejecución temporal de trabajos. El del curso es `/scratch/infec/hpccourse`. **Ojo:** el HPC-CIBER aplicará una política de autolimpiado de los ficheros inactivos de `/scratch`. Hoy no está activa, pero no dejes ahí nada que no estés usando y guarda siempre los resultados en `/data-ciber`. (aún no hay plazo definido)
 - No almacenar información no relacionada con los cálculos autorizados.
 - En los comandos, sustituye `<AAAAMMDD>` por la fecha de tu carpeta `/data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}` (práctica 4).
 
