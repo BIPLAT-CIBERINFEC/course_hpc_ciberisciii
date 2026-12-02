@@ -21,6 +21,7 @@ Lista de lo que hay que dejar listo antes del curso y de lo que falta por confir
 
 ## 2. Preparación técnica (profesores)
 
+- [ ] Recordar a los alumnos, en la práctica 5, que guarden sus variables del curso en `~/.bashrc` (`exercises/variables_del_curso.md`).
 - [ ] **Avisar a los alumnos del autolimpiado de `/scratch`**: hoy no se aplica, pero se aplicará (plazo por confirmar). Lo que no estén usando, a `/data-ciber`.
 
 - [ ] **Datos de prueba** en `<base>/datos_prueba`: los 10 FASTQ de [Zenodo 17207071](https://zenodo.org/records/17207071), de solo lectura. Desde un nodo de cómputo (sí tienen internet):
