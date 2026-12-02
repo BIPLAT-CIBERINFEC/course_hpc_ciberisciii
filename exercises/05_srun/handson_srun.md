@@ -31,7 +31,18 @@ BiPLAT-CIBERINFEC · adaptado del curso de BU-ISCIII
 
 - Tener acceso al clúster y autenticación por ssh configurada
 - Conocer comandos básicos de Linux
-- Tener creada tu carpeta de proyecto en `/data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}` con los datos en `RAW` (práctica 4). En los comandos, sustituye `<AAAAMMDD>` por la fecha de tu carpeta.
+- Tener creada tu carpeta de proyecto en `${DATA_DIR}` con los datos en `RAW` (práctica 4).
+
+Define las rutas de tu proyecto **una vez por terminal** (sustituye `<AAAAMMDD>` por la fecha de tu carpeta). Así el resto de comandos se pueden copiar y pegar tal cual. Las variables `export` se pierden al abrir otra terminal: si abres una segunda (por ejemplo, para `squeue`), vuelve a definirlas.
+
+```bash
+export COURSE_NAME="<AAAAMMDD>_HPC-COURSE_${USER}"
+export DATA_DIR="/data-ciber/infec/hpccourse/${COURSE_NAME}"
+export SCRATCH_DIR="/scratch/infec/hpccourse/${COURSE_NAME}"
+export ANALYSIS_DIR="${DATA_DIR}/ANALYSIS"
+
+test -d "$DATA_DIR/RAW" || echo "Revisa la fecha de COURSE_NAME"
+```
 
 ### 1. Reservar recursos mínimos con srun desde tu carpeta de proyecto
 
@@ -58,7 +69,7 @@ El `+` de `test` indica que tiene nodos con más memoria: incluye el nodo fat `f
 2. Vamos a empezar ejecutando srun specificando CPU, memoria y tiempo.
 
 ```bash
-cd /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS
+cd ${ANALYSIS_DIR}
 # 1 cpu, 1gb memoria ram, 5 minutos tiempo máximo
 srun --partition=test --cpus-per-task=1 --mem=1G --time=00:05:00 bash -c "hostname; sleep 60"
 # Comprobamos con squeue en otra terminal
@@ -191,7 +202,7 @@ A continuación vamos a aprender a registrar salida a ficheros con el JobID y no
 1. Preparar un directorio para pruebas y logs, dentro de `ANALYSIS` de tu proyecto (no en el home).
 
 ```bash
-mkdir -p /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/srun_demo/logs
+mkdir -p ${ANALYSIS_DIR}/srun_demo/logs
 ```
 
 2. Lanzar un trabajo que use `--job-name`, `--chdir` y `--output` con `%x` (nombre) y `%j` (JobID).
@@ -203,8 +214,8 @@ srun \
   --mem=200M \
   --time=00:02:00 \
   --job-name=demo_log \
-  --chdir="/data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/srun_demo" \
-  --output="/data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/srun_demo/logs/%x_%j.out" \
+  --chdir="${ANALYSIS_DIR}/srun_demo" \
+  --output="${ANALYSIS_DIR}/srun_demo/logs/%x_%j.out" \
   bash -lc '
     echo "Job: $SLURM_JOB_NAME (ID: $SLURM_JOB_ID)";
     echo "Host: $(hostname)";
@@ -218,14 +229,14 @@ srun \
 3. Verificar que el log existe y contiene la información esperada.
 
 ```bash
-ls -lh /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/srun_demo/logs
-cat /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/srun_demo/logs/demo_log_*.out
+ls -lh ${ANALYSIS_DIR}/srun_demo/logs
+cat ${ANALYSIS_DIR}/srun_demo/logs/demo_log_*.out
 ```
 
 4. Borrar la carpeta con los logs demo.
 
 ```bash
-rm -r /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/srun_demo/logs
+rm -r ${ANALYSIS_DIR}/srun_demo/logs
 ```
 
 **Notas**
@@ -344,7 +355,7 @@ Ahora que sabemos usar srun con su parametrización, vamos a aprender a usar los
 
 ```bash
 # Nos movemos a la carpeta en nuestra carpeta del proyecto dentro del hpc
-cd /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS
+cd ${ANALYSIS_DIR}
 # Creamos las carpetas que vamos a necesitar
 mkdir -p 00-reads 01-fastqc/logs
 # vamos a crear un archivo con los nombres de los muestras
@@ -359,7 +370,7 @@ cat ../samples_id.txt | xargs -I % echo "ln -s ../../RAW/%_*2*.fastq.gz %_R2.fas
 
 ```bash
 srun --partition=test --cpus-per-task=1 --mem=1G --time=00:10:00 \
-  rsync -avh /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ /scratch/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/
+  rsync -avh ${DATA_DIR}/ ${SCRATCH_DIR}/
 ```
 
 Es la misma forma que en la práctica 4 (`srun rsync -avh ORIGEN/ DESTINO/`), con otro origen y destino. Léelo por partes:
@@ -372,28 +383,25 @@ Es la misma forma que en la práctica 4 (`srun rsync -avh ORIGEN/ DESTINO/`), co
 | `--time=00:10:00` | Como mucho 10 minutos. Si se pasa, SLURM la corta. |
 | `\` | Solo parte la línea en dos para que se lea mejor. |
 | `rsync -avh` | Copia en modo archivo (`-a`: entra en subcarpetas y conserva fechas, permisos y enlaces simbólicos), mostrando qué copia (`-v`) con tamaños legibles (`-h`). |
-| `.../<AAAAMMDD>_HPC-COURSE_${USER}/` (origen) | Tu carpeta del proyecto en `/data-ciber`. **La barra final importa:** copia el *contenido* de la carpeta. |
+| `${DATA_DIR}/` (origen) | Tu carpeta del proyecto en `/data-ciber`. **La barra final importa:** copia el *contenido* de la carpeta. |
 | `/scratch/infec/hpccourse/.../` (destino) | Su espejo en `/scratch`. Si no existe, `rsync` crea solo la última carpeta de la ruta (`/scratch/infec/hpccourse` ya existe). |
 
 ### 9. Ejecutar fastqc sobre datos reales en /scratch
 
 Por último vamos a efectuar un ciclo de trabajo completo en scratch.
 
-1. Entrar en la carpeta de trabajo en scratch y localizar el software.
+1. Entrar en la carpeta de trabajo en scratch y cargar el módulo.
 
 ```bash
-cd /scratch/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS/
-# El software y micromamba se desarrollarán en la siguiente práctica.
-# FastQC no está como módulo en el HPC-CIBER: lo usamos desde el entorno común del curso
-ls /data-ciber/infec/hpccourse/common/envs/curso_hpc/bin/fastqc
+cd ${SCRATCH_DIR}/ANALYSIS/
+# Modules y la gestión de software se desarrollará en la siguiente práctica
+module load FastQC   # [CONFIRMAR: nombre y versión del módulo instalado con EasyBuild, p. ej. FastQC/0.12.1-Java-11]
 ```
-
-`[CONFIRMAR: que FastQC esté instalado en el entorno]`
 
 2. Ejecutar fastqc con srun guardando en RESULTS.
 
 ```bash
-srun --partition=test --cpus-per-task=2 --mem=4G --time=00:15:00 --chdir /scratch/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS /data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc fastqc -t 2 -o 01-fastqc 00-reads/*.fastq.gz*
+srun --partition=test --cpus-per-task=2 --mem=4G --time=00:15:00 --chdir ${SCRATCH_DIR}/ANALYSIS fastqc -t 2 -o 01-fastqc 00-reads/*.fastq.gz*
 ```
 
 3. Revisar salida.
@@ -407,7 +415,7 @@ ls 01-fastqc
 3. Para hacer este análisis hemos utilizado un único comando srun, es decir hemos analizado todas las muestras utilizando un único job, y se ha analizado una detrás de otra. Ahora vamos a lanzarlas todas a la vez en paralelo.
 
 ```bash
-cat samples_id.txt | xargs -I @@ echo "srun --chdir /scratch/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ANALYSIS --partition=test --job-name fastqc_@@ --cpus-per-task=2 --mem=4G --time=00:15:00 /data-ciber/infec/hpccourse/common/bin/micromamba run -p /data-ciber/infec/hpccourse/common/envs/curso_hpc fastqc -t 2 -o 01-fastqc 00-reads/@@_R1.fastq.gz 00-reads/@@_R2.fastq.gz &" | bash
+cat samples_id.txt | xargs -I @@ echo "srun --chdir ${SCRATCH_DIR}/ANALYSIS --partition=test --job-name fastqc_@@ --cpus-per-task=2 --mem=4G --time=00:15:00 fastqc -t 2 -o 01-fastqc 00-reads/@@_R1.fastq.gz 00-reads/@@_R2.fastq.gz &" | bash
 ```
 
 Lo puedes comprobar en otra terminal lanzando:
@@ -424,14 +432,14 @@ Una vez terminado el procesamiento tenemos que devolver resultados a almacenamie
 
 ```bash
 srun --partition=test --cpus-per-task=1 --mem=1G --time=00:10:00 \
-  rsync -avh /scratch/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/ /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}/
+  rsync -avh ${SCRATCH_DIR}/ ${DATA_DIR}/
 ```
 
 2. Limpiar temporal de forma segura.
 
 ```bash
-cd /data-ciber/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}
-srun --partition=test --cpus-per-task=1 --mem=1G --time=00:10:00 rm -rf /scratch/infec/hpccourse/<AAAAMMDD>_HPC-COURSE_${USER}
+cd ${DATA_DIR}
+srun --partition=test --cpus-per-task=1 --mem=1G --time=00:10:00 rm -rf ${SCRATCH_DIR}
 ```
 
 - Confirmar que el espacio en /scratch disminuye y que los resultados están en /data-ciber
