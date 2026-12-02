@@ -33,7 +33,7 @@ BiPLAT-CIBERINFEC · adaptado del curso de BU-ISCIII
 - Conocer comandos básicos de Linux
 - Tener creada tu carpeta de proyecto en `${DATA_DIR}` con los datos en `RAW` (práctica 4).
 
-Define las rutas de tu proyecto **una vez por terminal** (sustituye `<AAAAMMDD>` por la fecha de tu carpeta). Así el resto de comandos se pueden copiar y pegar tal cual. Las variables `export` se pierden al abrir otra terminal: si abres una segunda (por ejemplo, para `squeue`), vuelve a definirlas.
+Define las rutas de tu proyecto (sustituye `<AAAAMMDD>` por la fecha de tu carpeta). Así el resto de comandos se pueden copiar y pegar tal cual. Si ya las guardaste en tu `~/.bashrc`, sáltate este paso. ¿No sabes qué es esto? Mira [variables del curso](../variables_del_curso.md).
 
 ```bash
 export COURSE_NAME="<AAAAMMDD>_HPC-COURSE_${USER}"

@@ -18,6 +18,8 @@ Flujo de trabajo: **/data-ciber → /scratch (calcular) → resultados a /data-c
 
 **Acceso:** consola del portal de Zscaler (PRA) en la IP acabada en `.10` (la completa se da en clase); como segunda opción, MobaXterm (versión instalable) con el cliente Zscaler.
 
+**Antes de las prácticas 5 en adelante:** define tus [variables del curso](exercises/variables_del_curso.md) y guárdalas en tu `~/.bashrc`.
+
 ## Programa
 
 ### Sesión 1 · Infraestructura HPC y fundamentos de Linux
