@@ -2,12 +2,12 @@
 set -euo pipefail
 
 # Defaults (overridable via flags)
-DATA_BASE="/data/courses/hpc_course"
-SCRATCH_BASE="/scratch/hpc_course"
+DATA_BASE="/data-ciber/infec/hpccourse"
+SCRATCH_BASE="/scratch/infec/hpccourse"
 DRY_RUN=0
 
 # Slurm defaults (overridable via environment variables)
-SRUN_PART="${SRUN_PART:-short_idx}"
+SRUN_PART="${SRUN_PART:-test}"
 SRUN_TIME="${SRUN_TIME:-00:30:00}"
 SRUN_CPUS="${SRUN_CPUS:-1}"
 SRUN_MEM="${SRUN_MEM:-2G}"
@@ -51,14 +51,17 @@ Options:
   -h, --help           Show this help
 
 Notes:
-  - The copy runs on a compute node via srun to respect scratch policies.
+  - The copy runs on a compute node via srun, never on the login node.
   - If you already have an allocation (e.g. interactive srun), the commands run directly there.
-  - The destination parent directory is created on the compute node.
+  - The destination directory is created on the compute node.
+  - The personal environments of practice 6 (micromamba/ and bioenv/) are not copied.
+  - In scratch->data, work/, .nextflow*, apptainer_*/ and TMP/ are not copied either.
+  - <relative_path> must not be empty or '.'.
 
 Examples:
   # Copy a run from scratch to data
   $(basename "$0") scratch->data results/run42/ \
-    --data-base /data/courses/hpc_course --scratch-base /scratch/hpc_course
+    --data-base /data-ciber/infec/hpccourse --scratch-base /scratch/infec/hpccourse
 
   # Copy references from data to scratch (dry-run)
   $(basename "$0") data->scratch refs/ --dry-run
@@ -82,16 +85,23 @@ if [[ -z "${MODE}" || -z "${REL_PATH}" ]]; then
   usage; exit 1
 fi
 
-# Normalize relative path: preserve trailing slash semantics
+# Normalize relative path: drop the trailing slash and add it back to source and
+# destination, so that the CONTENT of <relative_path> is copied into the same
+# <relative_path> on the other side (with or without slash in the argument)
+REL_PATH="${REL_PATH%/}"
+if [[ -z "$REL_PATH" || "$REL_PATH" == "." ]]; then
+  echo "ERROR: <relative_path> must not be empty or '.'" >&2
+  exit 1
+fi
 SRC=""; DST=""
 case "$MODE" in
   "scratch->data")
-    SRC="${SCRATCH_BASE}/${REL_PATH}"
-    DST="${DATA_BASE}/"
+    SRC="${SCRATCH_BASE}/${REL_PATH}/"
+    DST="${DATA_BASE}/${REL_PATH}/"
     ;;
   "data->scratch")
-    SRC="${DATA_BASE}/${REL_PATH}"
-    DST="${SCRATCH_BASE}"
+    SRC="${DATA_BASE}/${REL_PATH}/"
+    DST="${SCRATCH_BASE}/${REL_PATH}/"
     ;;
   *) echo "ERROR: mode must be scratch->data or data->scratch" >&2; exit 1 ;;
 esac
@@ -103,6 +113,12 @@ fi
 
 # Build rsync options
 RSYNC_OPTS=( -avh --info=stats2 --progress )
+# Personal environments stay in /data-ciber (they are not copied to scratch)
+RSYNC_OPTS+=( --exclude='ANALYSIS/06-software-management/micromamba/' --exclude='ANALYSIS/06-software-management/bioenv/' )
+# scratch->data: temporary/heavy items stay out of /data-ciber by default
+if [[ "$MODE" == "scratch->data" ]]; then
+  RSYNC_OPTS+=( --exclude='work/' --exclude='.nextflow*' --exclude='apptainer_*/' --exclude='TMP/' )
+fi
 if (( DRY_RUN )); then RSYNC_OPTS+=( --dry-run ); fi
 
 echo "Mode: $MODE"
@@ -116,9 +132,8 @@ else
 fi
 
 # Run mkdir and rsync on a compute node
-PARENT_DIR=$(dirname "$DST")
-echo "Creating destination parent on compute node: $PARENT_DIR"
-run_compute mkdir -p -- "$PARENT_DIR"
+echo "Creating destination on compute node: $DST"
+run_compute mkdir -p -- "$DST"
 
 if (( USE_SRUN )); then
   echo "Running rsync on compute node..."

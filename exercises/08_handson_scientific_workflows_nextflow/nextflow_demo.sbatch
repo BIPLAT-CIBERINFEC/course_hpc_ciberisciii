@@ -22,7 +22,7 @@ mkdir -p 01-nextflow-demo-results
 
 # Ejecuta nf-core/demo (workflow preparado)
 # Importante: le indicamos que lea el archivo de configuración
-nextflow run nf-core/demo -r 1.0.2 \
+nextflow run nf-core/demo -r 1.2.0 \
   -profile test,apptainer \
   -c nextflow.config \
   --outdir 01-nextflow-demo-results \

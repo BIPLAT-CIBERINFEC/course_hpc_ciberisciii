@@ -1,0 +1,10 @@
+# Entorno común «nf-core» (práctica 9): nf-core/tools para descargar pipelines y sus imágenes.
+# Lo crea el profesor con profesores/crear_entorno_comun.sh; los alumnos lo activan con
+#   micromamba activate /data-ciber/infec/hpccourse/common/envs/nf-core
+name: nf-core
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - nf-core=4.2.2   # [CONFIRMAR: que esa versión está en bioconda]

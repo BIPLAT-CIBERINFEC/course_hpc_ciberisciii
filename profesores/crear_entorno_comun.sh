@@ -32,6 +32,9 @@ bin/micromamba --version
 # 2. Entorno del curso (por ruta, no por nombre: así lo encuentra cualquier usuario)
 bin/micromamba create -y -p "$CURSO_COMUN/envs/curso_hpc" -f "$YML"
 bin/micromamba env export -p "$CURSO_COMUN/envs/curso_hpc" > "$CURSO_COMUN/curso_hpc.lock.yml"
+# Entorno nf-core (práctica 9): nf-core/tools
+bin/micromamba create -y -p "$CURSO_COMUN/envs/nf-core" -f "$(dirname "$YML")/nf-core.yml"
+bin/micromamba env export -p "$CURSO_COMUN/envs/nf-core" > "$CURSO_COMUN/nf-core.lock.yml"
 
 # 3. Comprobación
 for c in fastqc multiqc seqkit fastp spades.py nextflow; do

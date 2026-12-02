@@ -4,7 +4,7 @@ BiPLAT-CIBERINFEC · adaptado del curso de BU-ISCIII
 
 ## Práctica 8: flujos científicos reproducibles con Nextflow y Slurm
 
-En esta práctica ejecutarás `nf-core/demo` 1.0.2 con Nextflow. Nextflow organiza los pasos del análisis según sus datos de entrada y salida, y envía las tareas a Slurm. La opción `-resume` permite reutilizar las tareas ya completadas.
+En esta práctica ejecutarás `nf-core/demo` 1.2.0 con Nextflow. Nextflow organiza los pasos del análisis según sus datos de entrada y salida, y envía las tareas a Slurm. La opción `-resume` permite reutilizar las tareas ya completadas.
 
 > Conéctate al nodo de acceso `login01` como en la práctica 4: consola del portal de Zscaler o `ssh <usuario>@<IP acabada en .10>` (MobaXterm o terminal con el cliente Zscaler), y ejecuta todo en el HPC.
 
@@ -76,7 +76,7 @@ more nextflow.config
 more nextflow_demo.sbatch
 ```
 
-En `nextflow.config`, fíjate en tres cosas: `executor = 'slurm'` envía las tareas del pipeline a Slurm; `cpus`, `memory` y `time` son los recursos **por defecto** de esas tareas (nf-core los ajusta después por etiqueta de cada proceso y el perfil `test` los limita); `cacheDir` apunta a la carpeta común del curso, `/data-ciber/infec/hpccourse/common/images`, donde el docente ha dejado descargadas las imágenes de Apptainer del pipeline: así no las descarga cada alumno. `[CONFIRMAR: imágenes de nf-core/demo 1.0.2 descargadas en common/images]`
+En `nextflow.config`, fíjate en tres cosas: `executor = 'slurm'` envía las tareas del pipeline a Slurm; `cpus`, `memory` y `time` son los recursos **por defecto** de esas tareas (nf-core los ajusta después por etiqueta de cada proceso y el perfil `test` los limita); `cacheDir` apunta a la carpeta común del curso, `/data-ciber/infec/hpccourse/common/images`, donde el docente ha dejado descargadas las imágenes de Apptainer del pipeline: así no las descarga cada alumno. `[CONFIRMAR: imágenes de nf-core/demo 1.2.0 descargadas en common/images]`
 
 El SBatch es el controlador de Nextflow. Envíalo:
 
@@ -165,7 +165,7 @@ grep -ic cached "logs/nf_demo-<JOBID2>.out"
 ## 5. Preguntas
 
 1. ¿Qué diferencia hay entre el `JOBID` del controlador `nf_demo` y los trabajos que aparecen después en `squeue`?
-2. ¿Qué recursos solicitó una tarea? (Se ven en `execution_report_*.html`, en la tabla de recursos, o con `sacct` sobre el trabajo de esa tarea; el `execution_trace_*.txt` muestra lo que usó.) `[CONFIRMAR: dónde se ven los recursos solicitados en nf-core/demo 1.0.2]`
+2. ¿Qué recursos solicitó una tarea? (Se ven en `execution_report_*.html`, en la tabla de recursos, o con `sacct` sobre el trabajo de esa tarea; el `execution_trace_*.txt` muestra lo que usó.) `[CONFIRMAR: dónde se ven los recursos solicitados en nf-core/demo 1.2.0]`
 3. ¿Qué información consultarías en `work/` y cuál en `01-nextflow-demo-results/`?
 4. ¿Por qué la segunda ejecución reutiliza tareas?
 
