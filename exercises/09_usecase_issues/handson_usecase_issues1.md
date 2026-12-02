@@ -188,9 +188,9 @@ srun --partition=test --nodelist=NODO_DE_COMPUTO --cpus-per-task=2 --mem=2G --ti
 htop
 ```
 
-`[CONFIRMAR: que htop está instalado en los nodos de cómputo]`
+Veríamos en `htop` algo así: las 128 CPUs lógicas del nodo (0–127), las que están ocupadas al 100 %, la memoria (503 GB) y el `Load average`. Durante la prueba, el load average sube por encima de las CPUs que hemos reservado.
 
-Veríamos en `htop` varios núcleos al 100 % y el `Load average` por encima de las CPUs que hemos reservado. `[CONFIRMAR: captura de htop en un nodo cnXX del HPC-CIBER; la del curso original es de otro clúster y no se incluye]`
+![htop en un nodo de cómputo del HPC-CIBER](htop_loadaverage.png)
 
 Recomendaciones:
 
